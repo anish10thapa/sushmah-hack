@@ -1,0 +1,31 @@
+services:
+  security-api:
+    build:
+      context: ./services/security-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      CYBERGUARD_ENV: production
+      CYBERGUARD_API_HOST: 0.0.0.0
+      CYBERGUARD_API_PORT: 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+      NEXT_PUBLIC_ENABLE_DEMO_MODE: "false"
+    depends_on:
+      security-api:
+        condition: service_healthy

@@ -1,0 +1,25 @@
+{
+  "name": "cyberguard-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CYBERGUARD AI — Intelligent protection for your digital life. Monorepo for Web SaaS, Chrome Extension, Android App, and Security API.",
+  "workspaces": [
+    "apps/web",
+    "apps/extension",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@cyberguard/web",
+    "build:web": "npm run build --workspace=@cyberguard/web",
+    "build:extension": "npm run build --workspace=@cyberguard/extension",
+    "build:packages": "npm run build --workspace=@cyberguard/design-tokens && npm run build --workspace=@cyberguard/shared-types && npm run build --workspace=@cyberguard/validation",
+    "build": "npm run build:packages && npm run build:web && npm run build:extension",
+    "test:web": "npm run test --workspace=@cyberguard/web",
+    "test:extension": "npm run test --workspace=@cyberguard/extension",
+    "test:api": "python -m pytest services/security-api/tests -v",
+    "typecheck": "npm run typecheck --workspace=@cyberguard/shared-types && npm run typecheck --workspace=@cyberguard/validation && npm run typecheck --workspace=@cyberguard/extension && npm run typecheck --workspace=@cyberguard/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

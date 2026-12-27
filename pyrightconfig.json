@@ -1,0 +1,10 @@
+{
+  "extraPaths": [
+    "services/security-api"
+  ],
+  "include": [
+    "services/security-api"
+  ],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic"
+}
